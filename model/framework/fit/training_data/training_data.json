@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos5xng",
+  "slug": "chemprop-burkholderia",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "extracted",
+  "caveat": "Only 203 of the 23,629 training compounds (0.9%) are active, from a single-dose screen at 50 uM against B. cenocepacia K56-2. The paper's best test PRC-AUC is 0.241, so most high-ranked compounds are expected to be inactive.",
+  "licence_note": "Rahman et al. published the screening data in their GitHub repository, which has no licence file; the licence recorded is that of the PLOS Computational Biology article. The screen itself was first reported by Selin et al. 2015 (PLOS ONE).",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "train_split",
+  "n_trained": 23629,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "bcenocepacia_inhibition",
+      "status": "extracted",
+      "file": "data/bcenocepacia_inhibition.csv",
+      "n_rows": 23629,
+      "n_positives": 203,
+      "label_type": "binarised",
+      "label_rule": "average B-score below -17.5 (growth of B. cenocepacia K56-2, compounds at 50 uM)",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/cardonalab/Prediction-of-ATB-Activity/blob/8f81dbacbe8519d117fe53160e3ab6c84ce8a9b8/Raw%20data%20used%20in%20ML/train.csv",
+      "source_key": "columns SMILES and Active",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.1371/journal.pcbi.1010613",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "The five shipped checkpoints are byte-identical to the authors' model 6 and save a scaffold split 80/10/10, seed 0, of 30K-Selin-All.csv with 23,629 training rows. Repeating that split on Selin-All.csv gives exactly the rows of train.csv. Cut-off from the paper (doi 10.1371/journal.pcbi.1010613); concentration from Selin et al. 2015 (doi 10.1371/journal.pone.0128587).",
+      "note": "Training split of 29,537 screened compounds. The validation set (val.csv, 2,953 rows, 22 active), used to pick the best epoch, and the test set (test.csv, 2,955 rows, 31 active) are not stored. All five networks of the ensemble used the same split. The methods section also mentions residual growth below 0.7, but the labels follow the B-score alone. 42 rows repeat an earlier SMILES string; two SMILES appear with both labels. SMILES are kept as published, most of them with a trailing tab. One input of the networks is 200 RDKit descriptors, scaled with curves that the descriptastorus package fitted on 100,000 compounds of the Novartis internal catalogue (Yang et al. 2019), which are not public."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
